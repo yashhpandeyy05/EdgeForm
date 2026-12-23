@@ -1,3 +1,4 @@
+import { runPipeline } from './pipeline';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   Sliders,
@@ -191,40 +192,8 @@ export default function App() {
     }
   };
 
-  // Helper for safe JSON fetching and descriptive error extraction
-  const safeFetchJson = async <T = any>(input: RequestInfo | URL, init?: RequestInit): Promise<T> => {
-    const res = await fetch(input, init);
-    const contentType = res.headers.get('content-type') || '';
-
-    if (!res.ok) {
-      let errorDetail = `Server returned HTTP ${res.status}`;
-      if (contentType.includes('application/json')) {
-        try {
-          const errBody = await res.json();
-          errorDetail = errBody.message || errBody.error || errorDetail;
-        } catch {
-          // keep errorDetail
-        }
-      } else {
-        try {
-          const rawText = await res.text();
-          if (rawText && rawText.length < 250) {
-            errorDetail = rawText;
-          }
-        } catch {
-          // keep errorDetail
-        }
-      }
-      throw new Error(errorDetail);
-    }
-
-    if (!contentType.includes('application/json')) {
-      const rawText = await res.text();
-      throw new Error(`Expected JSON response, received ${contentType || 'text'}: ${rawText.slice(0, 100)}`);
-    }
-
-    return (await res.json()) as T;
-  };
+  const safeFetchJson = async <T,>(path: string, init: RequestInit): Promise<T> =>
+    runPipeline<T>({ ...JSON.parse(String(init.body)), action: path.split('/').pop() });
 
   const runDetection = async () => {
     if (!customImageBase64) {
@@ -290,10 +259,10 @@ export default function App() {
         return;
       }
 
-      // If image is excessively large, constrain to max dimension 768px for responsiveness and reliability
+      // If image is excessively large, constrain to max dimension 1600px for responsiveness and reliability
       const img = new Image();
       img.onload = () => {
-        const maxDimension = 768;
+        const maxDimension = 1600;
         let { width, height } = img;
         if (width > maxDimension || height > maxDimension) {
           if (width > height) {
@@ -1099,7 +1068,7 @@ export default function App() {
                         />
                       ) : (
                         <span className="text-[#91949A] text-xs font-mono">
-                          {isProcessing ? 'Computing edge response...' : 'Upload an image to get started.'}
+                          {isProcessing ? 'Processing locally. The first run downloads OpenCV and may take a moment.' : 'Upload an image to get started.'}
                         </span>
                       )}
                     </div>
@@ -1189,7 +1158,7 @@ export default function App() {
                       />
                     ) : (
                       <span className="text-[#91949A] text-xs font-mono">
-                        {isProcessing ? 'Computing edge response...' : 'Upload an image to get started.'}
+                        {isProcessing ? 'Processing locally. The first run downloads OpenCV and may take a moment.' : 'Upload an image to get started.'}
                       </span>
                     )}
                   </div>

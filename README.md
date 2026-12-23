@@ -1,5 +1,7 @@
 # Edge Detection Tool: Comparative Analysis & Research-Based Implementation
 
+The web studio runs the Python pipeline in a browser worker. The first image loads Pyodide, NumPy and OpenCV from jsDelivr. Images stay on the device. Use `npm install` and `npm run build` to produce the static site in `dist`. The Python requirements below are for local development and Streamlit.
+
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/)
 [![OpenCV](https://img.shields.io/badge/OpenCV-4.8+-green.svg)](https://opencv.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.30+-red.svg)](https://streamlit.io/)
@@ -87,7 +89,7 @@ edge-detection-tool/
 ├── research_methods.py         # Research paper implementation: Otsu thresholding & Otsu-Canny variants
 ├── evaluation.py               # Latency profiling, edge density %, ground-truth metrics, and noise models
 ├── generate_samples.py         # Utility script to generate synthetic benchmark images
-├── requirements-dev.txt            # Python dependencies (OpenCV, NumPy, Streamlit, Matplotlib, Pandas, pytest)
+├── requirements.txt            # Python dependencies (OpenCV, NumPy, Streamlit, Matplotlib, Pandas, pytest)
 ├── README.md                   # Full setup, run guide, and algorithm documentation
 ├── research_report.md          # 15-section academic college project report
 ├── .gitignore                  # Git ignore rules for virtual environments and artifacts
@@ -144,7 +146,7 @@ venv\Scripts\activate.bat
 
 # 4. Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install -r requirements-dev.txt
+pip install -r requirements.txt
 
 # 5. Generate sample benchmark images
 python generate_samples.py
@@ -163,7 +165,7 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
 .\venv\Scripts\Activate.ps1
 
 # 4. Install dependencies
-pip install -r requirements-dev.txt
+pip install -r requirements.txt
 
 # 5. Generate sample images
 python generate_samples.py
@@ -181,7 +183,7 @@ source venv/bin/activate
 
 # 3. Install dependencies
 pip install --upgrade pip
-pip install -r requirements-dev.txt
+pip install -r requirements.txt
 
 # 4. Generate sample images
 python3 generate_samples.py

@@ -1,9 +1,0 @@
-{
-  "framework": "vite",
-  "functions": {
-    "api/*.py": {
-      "excludeFiles": "{node_modules/**,dist/**,src/**,public/**,tests/**,app.py}",
-      "maxDuration": 60
-    }
-  }
-}
