@@ -290,10 +290,10 @@ export default function App() {
         return;
       }
 
-      // If image is excessively large, constrain to max dimension 1600px for responsiveness and reliability
+      // If image is excessively large, constrain to max dimension 768px for responsiveness and reliability
       const img = new Image();
       img.onload = () => {
-        const maxDimension = 1600;
+        const maxDimension = 768;
         let { width, height } = img;
         if (width > maxDimension || height > maxDimension) {
           if (width > height) {

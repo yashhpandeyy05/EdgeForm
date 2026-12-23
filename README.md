@@ -87,7 +87,7 @@ edge-detection-tool/
 ├── research_methods.py         # Research paper implementation: Otsu thresholding & Otsu-Canny variants
 ├── evaluation.py               # Latency profiling, edge density %, ground-truth metrics, and noise models
 ├── generate_samples.py         # Utility script to generate synthetic benchmark images
-├── requirements.txt            # Python dependencies (OpenCV, NumPy, Streamlit, Matplotlib, Pandas, pytest)
+├── requirements-dev.txt            # Python dependencies (OpenCV, NumPy, Streamlit, Matplotlib, Pandas, pytest)
 ├── README.md                   # Full setup, run guide, and algorithm documentation
 ├── research_report.md          # 15-section academic college project report
 ├── .gitignore                  # Git ignore rules for virtual environments and artifacts
@@ -144,7 +144,7 @@ venv\Scripts\activate.bat
 
 # 4. Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 
 # 5. Generate sample benchmark images
 python generate_samples.py
@@ -163,7 +163,7 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
 .\venv\Scripts\Activate.ps1
 
 # 4. Install dependencies
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 
 # 5. Generate sample images
 python generate_samples.py
@@ -181,7 +181,7 @@ source venv/bin/activate
 
 # 3. Install dependencies
 pip install --upgrade pip
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 
 # 4. Generate sample images
 python3 generate_samples.py
